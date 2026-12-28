@@ -18,6 +18,8 @@
 
 ## Páginas
 - [Inicio](https://texpacifico.co/)
+- [Guía de telas: cómo escoger, fichas y glosario](https://texpacifico.co/guia-de-telas)
+- [Fabric guide](https://texpacifico.co/en/fabric-guide)
 - [English](https://texpacifico.co/en/)
 - [Instalar la app](https://texpacifico.co/app)
 - [Privacidad y datos](https://texpacifico.co/privacidad)

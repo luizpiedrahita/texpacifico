@@ -1,7 +1,7 @@
 /* TexPacifico: asesor, toneladas, Mi lista, agenda, app y medición con permiso */
 'use strict';
 {
-const EN=document.documentElement.lang.startsWith('en'),GA='',CL='';
+const EN=document.documentElement.lang.startsWith('en'),GA='G-Y39L76ZN9Q',CL='zzy41z3glt';
 const $=i=>document.getElementById(i),t=(a,b)=>EN?b:a,loc=EN?'en-GB':'es-CO',n=x=>Math.round(x).toLocaleString(loc);
 const LS={g(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 // No permitir que otra página meta este sitio en un marco
@@ -60,9 +60,9 @@ const F=document.querySelector('.fl'),fl=()=>F.classList.toggle('no',scrollY<inn
 asesor();ton();pinta();
 /* Medición: nada se carga sin permiso */
 function medir(){if(GA){const x=document.createElement('script');x.async=true;x.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(x);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false})}
- if(CL){window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};const x=document.createElement('script');x.async=true;x.src='https://www.clarity.ms/tag/'+CL;document.head.append(x)}}
+ if(CL){window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};const x=document.createElement('script');x.async=true;x.src='https://www.clarity.ms/tag/'+CL;document.head.append(x);clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'})}}
 if(GA||CL){const p=LS.g('tx_med',null);if(p===true)medir();else if(p===null)$('ck').hidden=false;
-$('cks').onclick=()=>{LS.s('tx_med',true);$('ck').hidden=true;medir()};$('ckn').onclick=()=>{LS.s('tx_med',false);$('ck').hidden=true}}
+$('cks').onclick=()=>{LS.s('tx_med',true);$('ck').hidden=true;medir()};$('ckn').onclick=()=>{const v=LS.g('tx_med',null);LS.s('tx_med',false);$('ck').hidden=true;if(v===true)location.reload()};$('ckr').onclick=()=>$('ck').hidden=false}else $('ckr').hidden=true;
 /* App */
 const net=()=>$('off').hidden=navigator.onLine;addEventListener('online',net);addEventListener('offline',net);net();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(()=>{});
